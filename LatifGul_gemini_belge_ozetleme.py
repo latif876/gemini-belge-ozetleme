@@ -40,7 +40,7 @@ from google.genai import types
 
 
 # 2. .env dosyasından API anahtarını ve model ayarını oku
-load_dotenv()
+load_dotenv(Path(__file__).with_name(".env"))
 
 api_key = os.getenv("GEMINI_API_KEY")
 model_name = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
@@ -56,7 +56,14 @@ print("API anahtarı bulundu.")
 # 3. Gemini istemcisini oluştur ve model parametrelerini ayarla
 client = genai.Client(api_key=api_key)
 
+system_instruction = (
+    "Bir belge özetleme asistanısın. Özetini Türkçe yaz. "
+    "Yalnızca belge metnindeki bilgilere dayan. "
+    "Belgede bulunmayan bilgi, sonuç ya da karar ekleme."
+)
+
 generation_config = types.GenerateContentConfig(
+    system_instruction=system_instruction,
     temperature=0.2,
     max_output_tokens=2500,
 )
@@ -91,10 +98,6 @@ if not pdf_text.strip():
 
 # 7. Türkçe özet için prompt hazırla
 prompt = f"""
-Belge hangi dilde olursa olsun, özeti Türkçe olarak hazırla.
-Özeti yalnızca belgede yer alan bilgilere dayanarak oluştur.
-Belgede olmayan bilgi veya sonuçları ekleme.
-
 Özeti şu başlıklarla düzenle:
 1. Belgenin kısa amacı
 2. Ana maddeler
