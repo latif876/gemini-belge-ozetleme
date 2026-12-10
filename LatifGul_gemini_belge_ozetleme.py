@@ -25,7 +25,7 @@ API anahtarı:
     GEMINI_API_KEY=API_ANAHTARINIZ
 
 Çalıştırma:
-    python assignment_gemini_document_summary.py belge.pdf
+    python LatifGul_gemini_belge_ozetleme.py belge.pdf
 """
 
 # 1. Gerekli kütüphaneleri içe aktar
@@ -66,7 +66,7 @@ generation_config = types.GenerateContentConfig(
 if len(sys.argv) < 2:
     raise ValueError(
         "PDF dosyasının yolunu belirtin. Örnek: "
-        "python assignment_gemini_document_summary.py belge.pdf"
+        "python LatifGul_gemini_belge_ozetleme.py belge.pdf"
     )
 
 pdf_path = Path(sys.argv[1])
@@ -122,3 +122,5 @@ if not summary:
 # 10. Özeti terminalde göster
 print("\n===== BELGE ÖZETİ =====\n")
 print(summary)
+
+# Çalıştırma: python LatifGul_gemini_belge_ozetleme.py belge.pdf

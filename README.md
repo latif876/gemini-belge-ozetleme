@@ -31,7 +31,7 @@ API anahtarınızı `.env` dosyasında saklayın. Bu dosya Git tarafından yok s
 PDF dosyasının yolunu komuta ekleyin:
 
 ```powershell
-python assignment_gemini_document_summary.py belge.pdf
+python LatifGul_gemini_belge_ozetleme.py belge.pdf
 ```
 
 PDF aynı klasörde değilse tam dosya yolunu kullanabilirsiniz. Metin katmanı olmayan taranmış PDF'lerde önce OCR gerekir.
